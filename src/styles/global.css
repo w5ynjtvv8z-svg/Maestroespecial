@@ -431,3 +431,5 @@ p { margin: 0 0 1em; }
 .privacy-dialog-body h2 { font-size: 1.1rem; }
 .privacy-dialog-foot { padding: 14px 20px; border-top: 1px solid var(--line); }
 .prose a.back-home { color: var(--text); text-decoration: none; }
+/* В тёмном разделе «Почему мы» плашка выделяется золотой рамкой */
+.approach-in-why { margin-top: 18px; background: linear-gradient(135deg, #24242b 0%, #2c1d1f 100%); border: 1px solid rgba(245,176,65,.35); border-left: 5px solid var(--gold); }
