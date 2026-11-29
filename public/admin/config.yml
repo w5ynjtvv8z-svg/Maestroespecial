@@ -17,8 +17,8 @@ backend:
 local_backend: true
 
 locale: ru
-site_url: https://legendary-treacle-8f483d.netlify.app
-display_url: https://legendary-treacle-8f483d.netlify.app
+site_url: https://maestroespecial.netlify.app
+display_url: https://maestroespecial.netlify.app
 logo_url: /images/logo.png
 
 media_folder: public/images/uploads
