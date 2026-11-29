@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import ContactSection from './ContactSection.astro';
 import ReviewsGrid from './ReviewsGrid.astro';
 import Approach from './Approach.astro';
+import WorksGallery from './WorksGallery.astro';
 import { LANGS, ui, homePath, servicePath, reviewsPath, type Lang } from '../lib/i18n';
 import { settings, getServices, getServiceById, getHome, getReviewsForService, md, telHref, waHref } from '../lib/data';
 import { serviceSchema, breadcrumbSchema } from '../lib/schema';
@@ -36,7 +37,7 @@ const crumbs = [
   description={s.seoDescription || s.short}
   alternates={alternates}
   jsonLd={[serviceSchema(s, url), breadcrumbSchema(crumbs)]}
-  ogImage={s.image || undefined}
+  ogImage={s.image || s.gallery?.[0]?.image || undefined}
 >
   <section class="hero hero-small" data-section="hero">
     <div class="container">
@@ -79,6 +80,8 @@ const crumbs = [
       </aside>
     </div>
   </section>
+
+  {s.gallery && s.gallery.length > 0 && <WorksGallery lang={lang} items={s.gallery} />}
 
   {reviews.length > 0 && (
     <section class="section section-soft" data-section="service_reviews">

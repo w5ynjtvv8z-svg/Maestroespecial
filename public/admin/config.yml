@@ -152,6 +152,16 @@ collections:
       - { name: body, label: 'Подробный текст страницы', widget: markdown, i18n: true }
       - { name: seoTitle, label: 'SEO: заголовок для Google', widget: string, required: false, i18n: true }
       - { name: seoDescription, label: 'SEO: описание для Google', widget: text, required: false, i18n: true }
+      - name: gallery
+        label: 'Примеры работ (фото)'
+        label_singular: 'Фото'
+        widget: list
+        required: false
+        i18n: true
+        hint: 'Фото показываются на странице услуги в разделе «Примеры наших работ»'
+        fields:
+          - { name: image, label: 'Фото', widget: image }
+          - { name: caption, label: 'Подпись', widget: string, required: false }
 
   # ---------- Отзывы ----------
   - name: reviews

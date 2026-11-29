@@ -1,0 +1,73 @@
+---
+// «Примеры наших работ» — галерея фото на странице услуги + просмотр крупно (листание стрелками и свайпом).
+import { ui, type Lang } from '../lib/i18n';
+import { thumbOf } from '../lib/data';
+interface Props { lang: Lang; items: { image: string; caption?: string }[] }
+const { lang, items } = Astro.props;
+const t = ui[lang];
+---
+<section class="section works" data-section="works">
+  <div class="container">
+    <h2 class="section-title">{t.worksTitle}</h2>
+    <p class="works-intro">{t.worksIntro}</p>
+    <div class="works-grid" data-reveal-group="up">
+      {items.map((it, i) => (
+        <a href={it.image} class="work" data-index={i} aria-label={it.caption}>
+          <img src={thumbOf(it.image)} alt={it.caption || t.worksTitle} loading="lazy" />
+          {it.caption && <span class="work-cap">{it.caption}</span>}
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <dialog class="lightbox" aria-label={t.worksTitle}>
+    <button type="button" class="lb-btn lb-close" aria-label={t.close}>✕</button>
+    <button type="button" class="lb-btn lb-prev" aria-label={t.prev}>‹</button>
+    <figure>
+      <img alt="" />
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-next" aria-label={t.next}>›</button>
+  </dialog>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.works').forEach((root) => {
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('.work')];
+    const dlg = root.querySelector<HTMLDialogElement>('.lightbox')!;
+    const img = dlg.querySelector('img')!;
+    const cap = dlg.querySelector('figcaption')!;
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + links.length) % links.length;
+      img.src = links[i].href;
+      img.alt = links[i].getAttribute('aria-label') || '';
+      cap.textContent = `${links[i].getAttribute('aria-label') || ''}  ·  ${i + 1} / ${links.length}`;
+    };
+    links.forEach((a, n) =>
+      a.addEventListener('click', (e) => {
+        if (!dlg.showModal) return; // старый браузер — просто откроется фото
+        e.preventDefault();
+        show(n);
+        dlg.showModal();
+      }),
+    );
+    dlg.querySelector('.lb-close')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('.lb-prev')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('.lb-next')!.addEventListener('click', () => show(i + 1));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+    // свайп на телефоне
+    let x0: number | null = null;
+    dlg.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+      x0 = null;
+    });
+  });
+</script>

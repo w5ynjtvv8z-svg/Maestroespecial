@@ -15,7 +15,33 @@
     ],
     "body": "Отопление плохо греет, радиаторы холодные сверху или счета за энергию постоянно растут? Мы проводим техническую диагностику всей системы и предлагаем правильное решение, а не временную «заплатку».\n\nМонтируем **аэротермию** — один из самых эффективных способов отопления и горячего водоснабжения, — а также котлы, радиаторы и тёплые полы. Промываем системы отопления и теплообменники, чтобы вернуть производительность существующему оборудованию.\n\nРаботаем в Валенсии, Сагунто и окрестностях. Стоимость согласовывается до начала работ, выставляем factura.",
     "seoTitle": "Отопление и аэротермия в Валенсии — монтаж и ремонт",
-    "seoDescription": "Монтаж аэротермии, котлов, радиаторов и тёплых полов в Валенсии и Сагунто. Промывка систем и ремонт отопления. Опыт более 26 лет, русскоязычный мастер."
+    "seoDescription": "Монтаж аэротермии, котлов, радиаторов и тёплых полов в Валенсии и Сагунто. Промывка систем и ремонт отопления. Опыт более 26 лет, русскоязычный мастер.",
+    "gallery": [
+      {
+        "image": "/images/works/heating-01.jpg",
+        "caption": "Готовая котельная: буферная ёмкость, бойлер горячей воды, насосы и расширительные баки"
+      },
+      {
+        "image": "/images/works/heating-02.jpg",
+        "caption": "Наружный блок аэротермии — тепловой насос «воздух–вода»"
+      },
+      {
+        "image": "/images/works/heating-03.jpg",
+        "caption": "Вся котельная: отопление, горячая вода и теплообменник для бассейна в одной системе"
+      },
+      {
+        "image": "/images/works/heating-04.jpg",
+        "caption": "Аккуратная обвязка: циркуляционные насосы, краны и расширительные баки"
+      },
+      {
+        "image": "/images/works/heating-05.jpg",
+        "caption": "Подключение теплообменника бассейна, фильтрации и котла"
+      },
+      {
+        "image": "/images/works/heating-06.jpg",
+        "caption": "Монтаж в процессе: трубы из нержавеющей стали на пресс-фитингах"
+      }
+    ]
   },
   "es": {
     "order": 2,
@@ -33,7 +59,33 @@
     ],
     "body": "¿La calefacción no calienta bien, los radiadores están fríos por arriba o la factura de energía no para de subir? Hacemos un diagnóstico técnico de toda la instalación y proponemos la solución correcta, no un parche.\n\nInstalamos **aerotermia** — una de las formas más eficientes de calefacción y agua caliente sanitaria — así como calderas, radiadores y suelo radiante. También limpiamos circuitos e intercambiadores para recuperar el rendimiento de sistemas existentes.\n\nTrabajamos en Valencia, Sagunto y alrededores. Precio acordado antes de empezar y factura por todos los trabajos.",
     "seoTitle": "Calefacción y aerotermia en Valencia — instalación y reparación",
-    "seoDescription": "Instalación de aerotermia, calderas, radiadores y suelo radiante en Valencia y Sagunto. Limpieza de circuitos y reparación de calefacción. Más de 26 años de experiencia."
+    "seoDescription": "Instalación de aerotermia, calderas, radiadores y suelo radiante en Valencia y Sagunto. Limpieza de circuitos y reparación de calefacción. Más de 26 años de experiencia.",
+    "gallery": [
+      {
+        "image": "/images/works/heating-01.jpg",
+        "caption": "Sala de calderas terminada: depósito de inercia, acumulador de ACS, bombas y vasos de expansión"
+      },
+      {
+        "image": "/images/works/heating-02.jpg",
+        "caption": "Unidad exterior de aerotermia — bomba de calor aire-agua"
+      },
+      {
+        "image": "/images/works/heating-03.jpg",
+        "caption": "Toda la instalación: calefacción, agua caliente e intercambiador de piscina en un solo sistema"
+      },
+      {
+        "image": "/images/works/heating-04.jpg",
+        "caption": "Instalación ordenada: bombas de circulación, llaves y vasos de expansión"
+      },
+      {
+        "image": "/images/works/heating-05.jpg",
+        "caption": "Conexión del intercambiador de piscina, la filtración y la caldera"
+      },
+      {
+        "image": "/images/works/heating-06.jpg",
+        "caption": "Montaje en curso: tubería de acero inoxidable con accesorios de presión"
+      }
+    ]
   },
   "en": {
     "order": 2,
@@ -51,6 +103,32 @@
     ],
     "body": "Heating not warming up properly, radiators cold at the top or energy bills that keep rising? We run a technical diagnosis of the whole system and propose the right solution, not a quick patch.\n\nWe install **aerothermal heat pumps** — one of the most efficient ways to provide heating and hot water — as well as boilers, radiators and underfloor heating. We also flush circuits and heat exchangers to restore the performance of existing systems.\n\nWe work in Valencia, Sagunto and the surrounding area. Price agreed before work starts, invoice provided.",
     "seoTitle": "Heating and aerothermal heat pumps in Valencia — installation & repair",
-    "seoDescription": "Aerothermal heat pumps, boilers, radiators and underfloor heating in Valencia and Sagunto. Heating system flushing and repair. 26+ years of experience."
+    "seoDescription": "Aerothermal heat pumps, boilers, radiators and underfloor heating in Valencia and Sagunto. Heating system flushing and repair. 26+ years of experience.",
+    "gallery": [
+      {
+        "image": "/images/works/heating-01.jpg",
+        "caption": "Finished plant room: buffer tank, hot water cylinder, pumps and expansion vessels"
+      },
+      {
+        "image": "/images/works/heating-02.jpg",
+        "caption": "Aerothermal outdoor unit — air-to-water heat pump"
+      },
+      {
+        "image": "/images/works/heating-03.jpg",
+        "caption": "The whole plant room: heating, hot water and pool heat exchanger in one system"
+      },
+      {
+        "image": "/images/works/heating-04.jpg",
+        "caption": "Neat pipework: circulation pumps, valves and expansion vessels"
+      },
+      {
+        "image": "/images/works/heating-05.jpg",
+        "caption": "Connecting the pool heat exchanger, filtration and boiler"
+      },
+      {
+        "image": "/images/works/heating-06.jpg",
+        "caption": "Installation in progress: stainless steel pipes with press fittings"
+      }
+    ]
   }
 }

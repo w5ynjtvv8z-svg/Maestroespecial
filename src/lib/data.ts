@@ -18,7 +18,12 @@ export interface Service {
   body: string;
   seoTitle?: string;
   seoDescription?: string;
+  /** Примеры работ: фото + подпись */
+  gallery?: { image: string; caption?: string }[];
 }
+
+/** Уменьшенная копия фото для галереи (если есть файл «-sm») */
+export const thumbOf = (src: string) => (src.startsWith('/images/works/') ? src.replace(/\.jpg$/, '-sm.jpg') : src);
 
 export interface Review {
   id: string;
