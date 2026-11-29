@@ -6,7 +6,14 @@ import crypto from 'node:crypto';
 export const STATUSES = ['new', 'viewed', 'accepted', 'done', 'rejected'];
 export const LANGS = ['ru', 'es', 'en'];
 
-const env = (name) => process.env[name] || '';
+// Переменные окружения: сначала официальный способ Netlify (Netlify.env), затем process.env
+export const env = (name) => {
+  try {
+    const v = globalThis.Netlify?.env?.get?.(name);
+    if (v) return v;
+  } catch {}
+  return process.env[name] || '';
+};
 
 export function store() {
   // Для локальных тестов: BLOBS_LOCAL_URL указывает на локальный сервер хранилища

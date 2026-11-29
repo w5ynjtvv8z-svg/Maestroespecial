@@ -9,6 +9,8 @@
 //
 // Переменные задаются в Netlify → Site configuration → Environment variables.
 
+import { env } from './common.mjs';
+
 const LANG_NAMES = { es: 'испанский', ru: 'русский', en: 'английский' };
 
 export function buildText(lead, siteUrl) {
@@ -29,7 +31,6 @@ const withTimeout = (promise, ms = 6000) =>
   Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 
 export async function notifyNewLead(lead) {
-  const env = (n) => process.env[n] || '';
   const text = buildText(lead, env('URL') || env('SITE_URL'));
   const tasks = [];
 
