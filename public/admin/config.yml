@@ -17,8 +17,8 @@ backend:
 local_backend: true
 
 locale: ru
-site_url: https://www.maestroespecial.es
-display_url: https://www.maestroespecial.es
+site_url: https://legendary-treacle-8f483d.netlify.app
+display_url: https://legendary-treacle-8f483d.netlify.app
 logo_url: /images/logo.png
 
 media_folder: public/images/uploads
@@ -39,7 +39,7 @@ collections:
         label: 'Контакты, соцсети, аналитика'
         file: src/data/settings.json
         fields:
-          - { name: siteUrl, label: 'Адрес сайта (домен)', widget: string, hint: 'Например https://www.maestroespecial.es — без слэша в конце' }
+          - { name: siteUrl, label: 'Адрес сайта (домен)', widget: string, hint: 'На Netlify подставляется автоматически; здесь — запасной вариант' }
           - { name: companyName, label: 'Юридическое название', widget: string }
           - { name: brand, label: 'Название бренда', widget: string }
           - { name: ownerName, label: 'Имя мастера', widget: string }

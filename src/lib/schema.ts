@@ -3,7 +3,7 @@
 import { settings, type Service } from './data';
 import { homePath, type Lang } from './i18n';
 
-const abs = (path: string) => new URL(path, settings.siteUrl).href;
+const abs = (path: string) => new URL(path, import.meta.env.SITE || settings.siteUrl).href;
 export const BUSINESS_ID = () => abs('/#business');
 
 export function businessSchema(lang: Lang, services: Service[]) {
