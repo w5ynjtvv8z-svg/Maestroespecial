@@ -15,7 +15,29 @@
     ],
     "body": "Вода в Валенсии очень жёсткая: известковый налёт портит бойлеры, смесители, бытовую технику и трубы. Правильно подобранный и настроенный **умягчитель** продлевает жизнь всей системы.\n\nУстанавливаем фильтры грубой и тонкой очистки, системы **обратного осмоса** для питьевой воды и **очистку воды из скважин**. Разбираемся в вашей ситуации, подбираем оборудование, монтируем, настраиваем и обслуживаем.\n\nВаленсия, Сагунто и окрестности. Стоимость согласовывается до начала работ, выставляем factura.",
     "seoTitle": "Умягчители и обратный осмос в Валенсии — установка",
-    "seoDescription": "Установка и обслуживание умягчителей воды, фильтров, систем обратного осмоса и очистки воды из скважин в Валенсии и Сагунто. Опыт более 26 лет."
+    "seoDescription": "Установка и обслуживание умягчителей воды, фильтров, систем обратного осмоса и очистки воды из скважин в Валенсии и Сагунто. Опыт более 26 лет.",
+    "gallery": [
+      {
+        "image": "/images/works/water-01.jpg",
+        "caption": "Обратный осмос под мойкой и подключение измельчителя пищевых отходов"
+      },
+      {
+        "image": "/images/works/water-02.jpg",
+        "caption": "Компактная система обратного осмоса для питьевой воды"
+      },
+      {
+        "image": "/images/works/water-03.jpg",
+        "caption": "Установка обратного осмоса большой производительности с насосом и гидроаккумулятором"
+      },
+      {
+        "image": "/images/works/water-04.jpg",
+        "caption": "Двухколонная система подготовки воды с автоматическими клапанами в уличном шкафу"
+      },
+      {
+        "image": "/images/works/water-05.jpg",
+        "caption": "Умягчитель, фильтры грубой очистки, насос и гидроаккумулятор"
+      }
+    ]
   },
   "es": {
     "order": 4,
@@ -33,7 +55,29 @@
     ],
     "body": "El agua de Valencia es muy dura: la cal estropea calentadores, grifos, electrodomésticos y tuberías. Un **descalcificador** bien dimensionado y ajustado alarga la vida de toda la instalación.\n\nInstalamos filtros de sedimentos y de filtración fina, equipos de **ósmosis inversa** para agua de beber y sistemas de **tratamiento de agua de pozo**. Analizamos su caso, elegimos el equipo adecuado, lo instalamos, lo ajustamos y realizamos su mantenimiento.\n\nValencia, Sagunto y alrededores. Precio acordado antes de empezar, factura incluida.",
     "seoTitle": "Descalcificadores y ósmosis inversa en Valencia — instalación",
-    "seoDescription": "Instalación y mantenimiento de descalcificadores, filtros, ósmosis inversa y tratamiento de agua de pozo en Valencia y Sagunto. Más de 26 años de experiencia."
+    "seoDescription": "Instalación y mantenimiento de descalcificadores, filtros, ósmosis inversa y tratamiento de agua de pozo en Valencia y Sagunto. Más de 26 años de experiencia.",
+    "gallery": [
+      {
+        "image": "/images/works/water-01.jpg",
+        "caption": "Ósmosis inversa bajo el fregadero y conexión del triturador de residuos"
+      },
+      {
+        "image": "/images/works/water-02.jpg",
+        "caption": "Equipo compacto de ósmosis inversa para agua de beber"
+      },
+      {
+        "image": "/images/works/water-03.jpg",
+        "caption": "Planta de ósmosis inversa de gran caudal con bomba y depósito de presión"
+      },
+      {
+        "image": "/images/works/water-04.jpg",
+        "caption": "Sistema de tratamiento de agua de doble columna con válvulas automáticas en armario exterior"
+      },
+      {
+        "image": "/images/works/water-05.jpg",
+        "caption": "Descalcificador, filtros de sedimentos, bomba y depósito de presión"
+      }
+    ]
   },
   "en": {
     "order": 4,
@@ -51,6 +95,28 @@
     ],
     "body": "Valencia's water is very hard: limescale damages water heaters, taps, appliances and pipes. A correctly sized and adjusted **water softener** extends the life of your whole installation.\n\nWe install sediment and fine filters, **reverse osmosis** systems for drinking water and **well water treatment** systems. We look at your situation, choose the right equipment, install it, set it up and service it.\n\nValencia, Sagunto and the surrounding area. Price agreed before work starts, invoice included.",
     "seoTitle": "Water softeners and reverse osmosis in Valencia — installation",
-    "seoDescription": "Installation and servicing of water softeners, filters, reverse osmosis and well water treatment in Valencia and Sagunto. 26+ years of experience."
+    "seoDescription": "Installation and servicing of water softeners, filters, reverse osmosis and well water treatment in Valencia and Sagunto. 26+ years of experience.",
+    "gallery": [
+      {
+        "image": "/images/works/water-01.jpg",
+        "caption": "Under-sink reverse osmosis and food waste disposer connection"
+      },
+      {
+        "image": "/images/works/water-02.jpg",
+        "caption": "Compact reverse osmosis unit for drinking water"
+      },
+      {
+        "image": "/images/works/water-03.jpg",
+        "caption": "High-capacity reverse osmosis plant with pump and pressure tank"
+      },
+      {
+        "image": "/images/works/water-04.jpg",
+        "caption": "Twin-column water treatment system with automatic valves in an outdoor cabinet"
+      },
+      {
+        "image": "/images/works/water-05.jpg",
+        "caption": "Water softener, sediment filters, pump and pressure tank"
+      }
+    ]
   }
 }

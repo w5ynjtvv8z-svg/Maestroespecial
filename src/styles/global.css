@@ -461,3 +461,6 @@ p { margin: 0 0 1em; }
 .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 560px) { .lb-prev, .lb-next { top: auto; bottom: 18px; transform: none; } .lb-prev { left: 30%; } .lb-next { right: 30%; } }
+/* Первое фото крупное — когда так сетка получается ровной */
+.works-grid.feature-first .work:first-child { grid-column: span 2; aspect-ratio: 3 / 2; }
+@media (min-width: 900px) { .works-grid.feature-first .work:first-child { aspect-ratio: auto; } }

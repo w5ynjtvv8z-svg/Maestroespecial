@@ -10,7 +10,7 @@ const t = ui[lang];
   <div class="container">
     <h2 class="section-title">{t.worksTitle}</h2>
     <p class="works-intro">{t.worksIntro}</p>
-    <div class="works-grid" data-reveal-group="up">
+    <div class:list={["works-grid", { "feature-first": items.length % 3 === 2 }]} data-reveal-group="up">
       {items.map((it, i) => (
         <a href={it.image} class="work" data-index={i} aria-label={it.caption}>
           <img src={thumbOf(it.image)} alt={it.caption || t.worksTitle} loading="lazy" />
