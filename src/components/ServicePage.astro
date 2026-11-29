@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import ContactSection from './ContactSection.astro';
 import ReviewsGrid from './ReviewsGrid.astro';
+import Approach from './Approach.astro';
 import { LANGS, ui, homePath, servicePath, reviewsPath, type Lang } from '../lib/i18n';
 import { settings, getServices, getServiceById, getHome, getReviewsForService, md, telHref, waHref } from '../lib/data';
 import { serviceSchema, breadcrumbSchema } from '../lib/schema';
@@ -58,6 +59,10 @@ const crumbs = [
         </a>
       </div>
     </div>
+  </section>
+
+  <section class="section approach-section" data-section="approach">
+    <div class="container"><Approach lang={lang} /></div>
   </section>
 
   <section class="section" data-section="service_body">

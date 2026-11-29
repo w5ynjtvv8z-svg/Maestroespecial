@@ -82,6 +82,9 @@ collections:
           - { name: problems, label: 'Список проблем', widget: list, i18n: true }
           - { name: problemsText, label: 'Блок «Проблемы»: текст', widget: text, i18n: true }
           - { name: servicesTitle, label: 'Заголовок блока услуг', widget: string, i18n: true }
+          - { name: approachTitle, label: 'Блок «Подход и цены»: заголовок', widget: string, i18n: true, hint: 'Показывается на главной и на каждой странице услуги' }
+          - { name: approachText, label: 'Блок «Подход и цены»: текст', widget: text, i18n: true }
+          - { name: approachPoints, label: 'Блок «Подход и цены»: пункты', widget: list, i18n: true }
           - { name: whyTitle, label: 'Заголовок «Почему мы»', widget: string, i18n: true }
           - name: why
             label: 'Преимущества'

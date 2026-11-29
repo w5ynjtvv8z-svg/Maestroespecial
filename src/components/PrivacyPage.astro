@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { LANGS, privacyPath, type Lang } from '../lib/i18n';
+import BackHome from './BackHome.astro';
+import { LANGS, ui, homePath, privacyPath, type Lang } from '../lib/i18n';
 import { settings, getPrivacy, md, telHref } from '../lib/data';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -10,6 +11,10 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, privacyPath(l)])) as 
 <Base lang={lang} title={p.title} description={p.title} alternates={alternates} noindex>
   <section class="section">
     <div class="container narrow prose">
+      <nav class="breadcrumbs light" aria-label="Breadcrumb">
+        <a href={homePath(lang)}>{ui[lang].home}</a> <span>/</span> <span>{p.title}</span>
+      </nav>
+      <BackHome lang={lang} class="back-top" />
       <h1>{p.title}</h1>
       <ul class="legal-data">
         <li><strong>{settings.companyName}</strong></li>
@@ -19,6 +24,7 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, privacyPath(l)])) as 
         {settings.email && <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
       </ul>
       <Fragment set:html={md(p.body)} />
+      <p class="back-bottom"><BackHome lang={lang} /></p>
     </div>
   </section>
 </Base>

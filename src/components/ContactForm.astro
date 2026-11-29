@@ -7,11 +7,12 @@
  */
 import Icon from './Icon.astro';
 import { ui, privacyPath, myLeadsPath, type Lang } from '../lib/i18n';
-import { getServices, settings, waHref } from '../lib/data';
+import { getServices, getPrivacy, settings, md, telHref, waHref } from '../lib/data';
 interface Props { lang: Lang; preselect?: string }
 const { lang, preselect } = Astro.props;
 const t = ui[lang];
 const services = getServices(lang);
+const privacy = getPrivacy(lang);
 ---
 <div class="lead-box card" data-reveal="right">
   <form
@@ -55,7 +56,7 @@ const services = getServices(lang);
     </label>
     <label class="check">
       <input type="checkbox" name="consent" value="yes" required aria-describedby="err-consent" />
-      <span>{t.formConsent} <a href={privacyPath(lang)} target="_blank">{t.formConsentLink}</a> <b class="req" aria-hidden="true">*</b></span>
+      <span>{t.formConsent} <a href={privacyPath(lang)} class="privacy-open">{t.formConsentLink}</a> <b class="req" aria-hidden="true">*</b></span>
     </label>
     <p class="field-err consent-err" id="err-consent" hidden role="alert">{t.errConsent}</p>
     <button type="submit" class="btn btn-red btn-block btn-lg">{t.formSubmit}</button>
@@ -74,6 +75,42 @@ const services = getServices(lang);
     </div>
   </div>
 </div>
+
+<dialog class="privacy-dialog" aria-label={privacy.title}>
+  <div class="privacy-dialog-head">
+    <strong>{privacy.title}</strong>
+    <button type="button" class="privacy-x" data-close aria-label={t.close}>✕</button>
+  </div>
+  <div class="privacy-dialog-body prose">
+    <ul class="legal-data">
+      <li><strong>{settings.companyName}</strong></li>
+      {settings.nif && <li>NIF: {settings.nif}</li>}
+      {settings.address && <li>{settings.address}{settings.postalCode ? `, ${settings.postalCode}` : ''} {settings.city}</li>}
+      <li><a href={telHref()}>{settings.phone}</a></li>
+      {settings.email && <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
+    </ul>
+    <Fragment set:html={md(privacy.body)} />
+  </div>
+  <div class="privacy-dialog-foot">
+    <button type="button" class="btn btn-red btn-block" data-close>{t.understood}</button>
+  </div>
+</dialog>
+
+<script>
+  // Политика конфиденциальности из формы — во всплывающем окне, без ухода со страницы
+  document.querySelectorAll<HTMLAnchorElement>('.privacy-open').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const dlg = document.querySelector<HTMLDialogElement>('.privacy-dialog');
+      if (!dlg?.showModal) return; // старый браузер — обычный переход по ссылке
+      e.preventDefault();
+      dlg.showModal();
+    }),
+  );
+  document.querySelectorAll<HTMLDialogElement>('.privacy-dialog').forEach((dlg) => {
+    dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // клик по фону
+  });
+</script>
 
 <script>
   import { createLead } from '../lib/api';

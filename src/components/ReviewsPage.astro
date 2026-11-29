@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import ReviewsGrid from './ReviewsGrid.astro';
+import BackHome from './BackHome.astro';
 import ContactSection from './ContactSection.astro';
 import { LANGS, ui, homePath, reviewsPath, reviewsCountText, type Lang } from '../lib/i18n';
 import { settings, getReviews, getHome } from '../lib/data';
@@ -44,6 +45,7 @@ const url = reviewsPath(lang);
   <section class="section section-soft" data-section="reviews">
     <div class="container">
       <ReviewsGrid reviews={reviews} lang={lang} />
+      <p class="center-cta"><BackHome lang={lang} /></p>
     </div>
   </section>
 

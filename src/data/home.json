@@ -16,6 +16,14 @@
     ],
     "problemsText": "Не стоит тратить деньги на временные решения и бесконечные переделки. Важно правильно определить причину неисправности и устранить её профессионально.",
     "servicesTitle": "Наши услуги",
+    "approachTitle": "Индивидуальный подход и гибкие цены",
+    "approachText": "Мы подстраиваемся под каждого клиента: под вашу задачу, бюджет и сложность работ. Стоимость рассчитывается индивидуально — исходя из сложности и объёма работ — и согласовывается до начала. Для нас важно, чтобы вы были довольны и результатом, и ценой.",
+    "approachPoints": [
+      "Подстраиваемся под ваш бюджет и предлагаем варианты решения",
+      "Цена зависит от сложности и объёма работ",
+      "Стоимость согласовываем до начала работ",
+      "Внимательно относимся к каждому клиенту"
+    ],
     "whyTitle": "Почему стоит доверить работу нам?",
     "why": [
       {
@@ -92,6 +100,14 @@
     ],
     "problemsText": "No gaste dinero en soluciones temporales y arreglos interminables. Lo importante es identificar correctamente la causa de la avería y eliminarla de forma profesional.",
     "servicesTitle": "Nuestros servicios",
+    "approachTitle": "Trato personalizado y precios flexibles",
+    "approachText": "Nos adaptamos a cada cliente: a su necesidad, a su presupuesto y a la complejidad del trabajo. El precio se calcula de forma individual — según la complejidad y el volumen del trabajo — y se acuerda antes de empezar. Para nosotros es importante que quede satisfecho tanto con el resultado como con el precio.",
+    "approachPoints": [
+      "Nos adaptamos a su presupuesto y le proponemos opciones",
+      "El precio depende de la complejidad y del volumen del trabajo",
+      "Acordamos el precio antes de empezar",
+      "Atención cercana a cada cliente"
+    ],
     "whyTitle": "¿Por qué confiar en nosotros?",
     "why": [
       {
@@ -168,6 +184,14 @@
     ],
     "problemsText": "Don't waste money on temporary fixes and endless rework. What matters is identifying the cause of the fault correctly and fixing it professionally.",
     "servicesTitle": "Our services",
+    "approachTitle": "Individual approach and flexible pricing",
+    "approachText": "We adapt to every customer: to your needs, your budget and the complexity of the job. The price is calculated individually — based on the complexity and scope of the work — and agreed before we start. It matters to us that you are happy with both the result and the price.",
+    "approachPoints": [
+      "We adapt to your budget and offer you options",
+      "The price depends on the complexity and scope of the work",
+      "The price is agreed before work starts",
+      "Personal attention to every customer"
+    ],
     "whyTitle": "Why choose us?",
     "why": [
       {

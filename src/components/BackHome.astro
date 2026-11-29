@@ -1,0 +1,6 @@
+---
+import { ui, homePath, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls = '' } = Astro.props;
+---
+<a href={homePath(lang)} class={`btn btn-outline back-home ${cls}`}>← {ui[lang].backHome}</a>
