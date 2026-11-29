@@ -16,7 +16,33 @@
     ],
     "body": "Мутная вода, фильтр работает не так, как должен, или бассейн пора готовить к лету? Мы монтируем и обслуживаем всё техническое оборудование бассейна, чтобы вода была чистой, а система работала без сюрпризов.\n\nРаботаем с **солевыми хлораторами**, **автоматическим дозированием pH и RX**, песочной и картриджной фильтрацией, а также **тепловыми насосами**, которые продлевают купальный сезон.\n\nЧастные дома, жилые комплексы и бизнес в Валенсии, Сагунто и окрестностях.",
     "seoTitle": "Обслуживание и монтаж бассейнов в Валенсии и Сагунто",
-    "seoDescription": "Монтаж бассейнового оборудования, фильтрация, солевые хлораторы, дозирование pH/RX и тепловые насосы в Валенсии и Сагунто. Запуск и обслуживание."
+    "seoDescription": "Монтаж бассейнового оборудования, фильтрация, солевые хлораторы, дозирование pH/RX и тепловые насосы в Валенсии и Сагунто. Запуск и обслуживание.",
+    "gallery": [
+      {
+        "image": "/images/works/pools-01.jpg",
+        "caption": "Техпомещение бассейна под ключ: картриджный фильтр, солевой хлоратор, дозатор pH и электрощит"
+      },
+      {
+        "image": "/images/works/pools-02.jpg",
+        "caption": "Тепловой насос для подогрева бассейна"
+      },
+      {
+        "image": "/images/works/pools-03.jpg",
+        "caption": "Картриджная фильтрация, солевой хлоратор и автоматическое дозирование pH"
+      },
+      {
+        "image": "/images/works/pools-04.jpg",
+        "caption": "Монтаж картриджного фильтра, насоса и солевого хлоратора в техпомещении"
+      },
+      {
+        "image": "/images/works/pools-05.jpg",
+        "caption": "Песочный фильтр с многоходовым клапаном"
+      },
+      {
+        "image": "/images/works/pools-06.jpg",
+        "caption": "Компактное оборудование в уличном шкафу: фильтр, насос и дозирование pH"
+      }
+    ]
   },
   "es": {
     "order": 3,
@@ -35,7 +61,33 @@
     ],
     "body": "¿Agua turbia, el filtro no funciona como debería o la piscina necesita ponerse a punto para el verano? Instalamos y mantenemos todo el equipo técnico de la piscina para que el agua esté limpia y el sistema funcione sin sorpresas.\n\nTrabajamos con **cloradores salinos**, **dosificación automática de pH y redox**, filtración de arena y cartucho, y **bombas de calor** para alargar la temporada de baño.\n\nViviendas particulares, comunidades y negocios en Valencia, Sagunto y alrededores.",
     "seoTitle": "Mantenimiento e instalación de piscinas en Valencia y Sagunto",
-    "seoDescription": "Instalación de equipos de piscina, filtración, cloradores salinos, dosificación pH/RX y bombas de calor en Valencia y Sagunto. Puesta en marcha y mantenimiento."
+    "seoDescription": "Instalación de equipos de piscina, filtración, cloradores salinos, dosificación pH/RX y bombas de calor en Valencia y Sagunto. Puesta en marcha y mantenimiento.",
+    "gallery": [
+      {
+        "image": "/images/works/pools-01.jpg",
+        "caption": "Sala técnica de piscina llave en mano: filtro de cartucho, clorador salino, dosificador de pH y cuadro eléctrico"
+      },
+      {
+        "image": "/images/works/pools-02.jpg",
+        "caption": "Bomba de calor para piscina"
+      },
+      {
+        "image": "/images/works/pools-03.jpg",
+        "caption": "Filtración por cartucho, clorador salino y dosificación automática de pH"
+      },
+      {
+        "image": "/images/works/pools-04.jpg",
+        "caption": "Montaje de filtro de cartucho, bomba y clorador salino en sala técnica"
+      },
+      {
+        "image": "/images/works/pools-05.jpg",
+        "caption": "Filtro de arena con válvula selectora"
+      },
+      {
+        "image": "/images/works/pools-06.jpg",
+        "caption": "Equipo compacto en caseta exterior: filtro, bomba y dosificación de pH"
+      }
+    ]
   },
   "en": {
     "order": 3,
@@ -54,6 +106,32 @@
     ],
     "body": "Cloudy water, a filter that is not doing its job, or a pool that needs to be ready for summer? We install and maintain all the technical equipment of your pool so the water stays clean and the system runs without surprises.\n\nWe work with **salt chlorinators**, **automatic pH and redox dosing**, sand and cartridge filtration, and **heat pumps** that extend the swimming season.\n\nPrivate homes, residential communities and businesses in Valencia, Sagunto and the surrounding area.",
     "seoTitle": "Swimming pool installation and maintenance in Valencia",
-    "seoDescription": "Pool equipment installation, filtration, salt chlorinators, pH/RX dosing and pool heat pumps in Valencia and Sagunto. Start-up and maintenance."
+    "seoDescription": "Pool equipment installation, filtration, salt chlorinators, pH/RX dosing and pool heat pumps in Valencia and Sagunto. Start-up and maintenance.",
+    "gallery": [
+      {
+        "image": "/images/works/pools-01.jpg",
+        "caption": "Turnkey pool plant room: cartridge filter, salt chlorinator, pH dosing pump and electrical panel"
+      },
+      {
+        "image": "/images/works/pools-02.jpg",
+        "caption": "Pool heat pump"
+      },
+      {
+        "image": "/images/works/pools-03.jpg",
+        "caption": "Cartridge filtration, salt chlorinator and automatic pH dosing"
+      },
+      {
+        "image": "/images/works/pools-04.jpg",
+        "caption": "Installing a cartridge filter, pump and salt chlorinator in a plant room"
+      },
+      {
+        "image": "/images/works/pools-05.jpg",
+        "caption": "Sand filter with multiport valve"
+      },
+      {
+        "image": "/images/works/pools-06.jpg",
+        "caption": "Compact equipment in an outdoor cabinet: filter, pump and pH dosing"
+      }
+    ]
   }
 }
