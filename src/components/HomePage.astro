@@ -45,7 +45,7 @@ const whyIcons = ['clock', 'search', 'users', 'invoice', 'euro', 'shield'];
           <li><Icon name="check" size={18} /> {t.priceBefore}</li>
         </ul>
       </div>
-      <div class="problems card">
+      <div class="problems card" data-reveal="right">
         <h2>{h.problemsTitle}</h2>
         <ul>
           {h.problems.map((p: string) => <li><Icon name="alert" size={20} /> {p}</li>)}
@@ -58,7 +58,7 @@ const whyIcons = ['clock', 'search', 'users', 'invoice', 'euro', 'shield'];
   <section id="servicios" class="section" data-section="services">
     <div class="container">
       <h2 class="section-title">{h.servicesTitle}</h2>
-      <div class="services-grid">
+      <div class="services-grid" data-reveal-group="up">
         {services.map((s) => (
           <article class="service-card card">
             {s.image ? (
@@ -83,7 +83,7 @@ const whyIcons = ['clock', 'search', 'users', 'invoice', 'euro', 'shield'];
   <section id="why" class="section section-dark" data-section="why">
     <div class="container">
       <h2 class="section-title">{h.whyTitle}</h2>
-      <div class="why-grid">
+      <div class="why-grid" data-reveal-group="up">
         {h.why.map((w: { title: string; text: string }, i: number) => (
           <div class="why-item">
             <div class="why-icon"><Icon name={whyIcons[i % whyIcons.length]} size={26} /></div>
@@ -99,12 +99,12 @@ const whyIcons = ['clock', 'search', 'users', 'invoice', 'euro', 'shield'];
     <section id="otzyvy" class="section section-soft" data-section="reviews">
       <div class="container">
         <h2 class="section-title">{h.reviewsTitle}</h2>
-        <div class="rating-badge center">
+        <div class="rating-badge center" data-reveal="pop">
           <span class="rating-num">{avgText}</span>
           <span class="stars">{Array.from({ length: 5 }).map(() => <Icon name="star" size={20} />)}</span>
           <span class="rating-count">{reviewsCountText(lang, reviews.length, avgText).split(' · ')[0]} · Google</span>
         </div>
-        <ReviewsGrid reviews={reviews.slice(0, 6)} lang={lang} />
+        <ReviewsGrid reviews={reviews.slice(0, 6)} lang={lang} reveal />
         <p class="center-cta">
           <a href={reviewsPath(lang)} class="btn btn-dark btn-lg" data-track="click_cta" data-track-label="all_reviews">{t.reviewsAll} ({reviews.length}) <Icon name="arrow" size={18} /></a>
         </p>
@@ -119,7 +119,7 @@ const whyIcons = ['clock', 'search', 'users', 'invoice', 'euro', 'shield'];
         {h.aboutImage && <img src={h.aboutImage} alt={settings.ownerName} class="about-img" loading="lazy" />}
         <div class="prose" set:html={md(h.aboutText)} />
       </div>
-      <div class="area card">
+      <div class="area card" data-reveal="right">
         <h2><Icon name="map" size={26} /> {h.areaTitle}</h2>
         <p>{h.areaText}</p>
         <ul class="chips">

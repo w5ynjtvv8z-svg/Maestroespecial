@@ -53,6 +53,12 @@ const fullTitle = title.includes(settings.brand) ? title : `${title} | ${setting
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {settings.googleSiteVerification && <meta name="google-site-verification" content={settings.googleSiteVerification} />}
 
+    <script is:inline>
+      // Плавное появление блоков при прокрутке — включаем, только если браузер это умеет
+      // и посетитель не отключил анимации в настройках устройства.
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('js-reveal');
+    </script>
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <Analytics lang={lang} />
   </head>
@@ -65,5 +71,36 @@ const fullTitle = title.includes(settings.brand) ? title : `${title} | ${setting
     <Footer lang={lang} />
     <MobileBar lang={lang} />
     <CookieBanner lang={lang} />
+    <script>
+      // Отмеченные блоки (data-reveal) плавно появляются, когда до них долистали.
+      // В группе (data-reveal-group) карточки появляются по очереди.
+      const root = document.documentElement;
+      if (root.classList.contains('js-reveal')) {
+        const targets: HTMLElement[] = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+        document.querySelectorAll<HTMLElement>('[data-reveal-group]').forEach((g) =>
+          Array.from(g.children).forEach((el, i) => {
+            (el as HTMLElement).style.setProperty('--d', `${Math.min(i, 5) * 90}ms`);
+            targets.push(el as HTMLElement);
+          }),
+        );
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              const el = e.target as HTMLElement;
+              el.classList.add('is-in');
+              io.unobserve(el);
+              // после анимации возвращаем блоку обычное поведение (наведение и т.п.)
+              const delay = parseInt(el.style.getPropertyValue('--d')) || 0;
+              setTimeout(() => {
+                el.classList.add('rv-done');
+                el.style.removeProperty('--d');
+              }, 800 + delay);
+            }),
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>

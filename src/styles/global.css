@@ -367,3 +367,29 @@ p { margin: 0 0 1em; }
 .my-lead-hint.hint-done { background: #e7f6ec; color: var(--wa-dark); font-weight: 600; }
 .my-lead-hint.hint-accepted { background: #e3eeff; color: #1d4ed8; }
 .my-lead-hint.hint-viewed { background: #f1e8ff; color: #5b21b6; }
+
+/* ===== Ошибки в форме ===== */
+.field-err { display: block; color: var(--red); font-size: .86rem; font-weight: 600; margin-top: 4px; }
+.field-err[hidden] { display: none; }
+.field input.invalid { border-color: var(--red); background: #fff6f6; }
+.check.invalid { color: var(--red); }
+.check.invalid input { outline: 2px solid var(--red); outline-offset: 2px; }
+.consent-err { margin: -8px 0 14px; padding: 8px 12px; background: #fff1f1; border-radius: 8px; }
+.req { color: var(--red); }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* ===== Плавное появление при прокрутке (только отмеченные блоки) ===== */
+/* .rv-done ставится после анимации — дальше блок ведёт себя как обычно */
+.js-reveal [data-reveal]:not(.rv-done),
+.js-reveal [data-reveal-group] > :not(.rv-done) {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js-reveal [data-reveal="right"]:not(.rv-done) { transform: translateX(36px); }
+.js-reveal [data-reveal="pop"]:not(.rv-done) { transform: scale(.8); transition-timing-function: ease, cubic-bezier(.34, 1.56, .64, 1); }
+.js-reveal [data-reveal]:not(.rv-done).is-in,
+.js-reveal [data-reveal-group] > :not(.rv-done).is-in { opacity: 1; transform: none; }
+@media (max-width: 700px) { .js-reveal [data-reveal="right"]:not(.rv-done) { transform: translateY(26px); } }

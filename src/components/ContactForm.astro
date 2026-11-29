@@ -13,10 +13,11 @@ const { lang, preselect } = Astro.props;
 const t = ui[lang];
 const services = getServices(lang);
 ---
-<div class="lead-box card">
+<div class="lead-box card" data-reveal="right">
   <form
     class="lead-form"
     name="lead"
+    novalidate
     data-wa={settings.whatsapp}
     data-sending={t.formSending}
     data-error={t.formError}
@@ -33,11 +34,13 @@ const services = getServices(lang);
 
     <label class="field">
       <span>{t.formName}</span>
-      <input type="text" name="name" required maxlength="100" autocomplete="name" />
+      <input type="text" name="name" required maxlength="100" autocomplete="name" aria-describedby="err-name" />
+      <small class="field-err" id="err-name" hidden>{t.errName}</small>
     </label>
     <label class="field">
       <span>{t.formPhone}</span>
-      <input type="tel" name="phone" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="+34 …" pattern="[\d\s+()\-]{6,30}" />
+      <input type="tel" name="phone" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="+34 …" aria-describedby="err-phone" />
+      <small class="field-err" id="err-phone" hidden>{t.errPhone}</small>
     </label>
     <label class="field">
       <span>{t.formService}</span>
@@ -51,9 +54,10 @@ const services = getServices(lang);
       <textarea name="message" rows="3" maxlength="2000"></textarea>
     </label>
     <label class="check">
-      <input type="checkbox" name="consent" value="yes" required />
-      <span>{t.formConsent} <a href={privacyPath(lang)} target="_blank">{t.formConsentLink}</a></span>
+      <input type="checkbox" name="consent" value="yes" required aria-describedby="err-consent" />
+      <span>{t.formConsent} <a href={privacyPath(lang)} target="_blank">{t.formConsentLink}</a> <b class="req" aria-hidden="true">*</b></span>
     </label>
+    <p class="field-err consent-err" id="err-consent" hidden role="alert">{t.errConsent}</p>
     <button type="submit" class="btn btn-red btn-block btn-lg">{t.formSubmit}</button>
     <p class="form-status err" role="alert" hidden></p>
   </form>
@@ -88,9 +92,46 @@ const services = getServices(lang);
       return `https://wa.me/${d.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
     };
 
+    // Проверка полей: имя, телефон и ОБЯЗАТЕЛЬНАЯ галочка согласия
+    const fields = {
+      name: form.querySelector<HTMLInputElement>('input[name=name]')!,
+      phone: form.querySelector<HTMLInputElement>('input[name=phone]')!,
+      consent: form.querySelector<HTMLInputElement>('input[name=consent]')!,
+    };
+    const errs = {
+      name: form.querySelector<HTMLElement>('#err-name')!,
+      phone: form.querySelector<HTMLElement>('#err-phone')!,
+      consent: form.querySelector<HTMLElement>('#err-consent')!,
+    };
+    const checks = {
+      name: () => fields.name.value.trim().length > 0,
+      phone: () => fields.phone.value.replace(/\D/g, '').length >= 6,
+      consent: () => fields.consent.checked,
+    };
+    const show = (k: keyof typeof checks, bad: boolean) => {
+      errs[k].hidden = !bad;
+      (k === 'consent' ? fields.consent.closest('.check')! : fields[k]).classList.toggle('invalid', bad);
+      fields[k].setAttribute('aria-invalid', String(bad));
+    };
+    (Object.keys(checks) as (keyof typeof checks)[]).forEach((k) =>
+      fields[k].addEventListener(k === 'consent' ? 'change' : 'input', () => { if (!errs[k].hidden) show(k, !checks[k]()); }),
+    );
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       status.hidden = true;
+      const bad = (Object.keys(checks) as (keyof typeof checks)[]).filter((k) => !checks[k]());
+      (Object.keys(checks) as (keyof typeof checks)[]).forEach((k) => show(k, bad.includes(k)));
+      if (bad.length) {
+        const first = bad[0] === 'consent' ? fields.consent.closest('.check')! : fields[bad[0]];
+        first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        if (bad[0] !== 'consent') fields[bad[0]].focus({ preventScroll: true });
+        if (bad.includes('consent')) {
+          const box = fields.consent.closest('.check')!;
+          box.classList.remove('shake'); void (box as HTMLElement).offsetWidth; box.classList.add('shake');
+        }
+        return;
+      }
       const label = btn.textContent;
       btn.disabled = true;
       btn.textContent = d.sending!;

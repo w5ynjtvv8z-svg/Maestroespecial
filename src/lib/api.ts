@@ -90,6 +90,7 @@ const pub = (l: AdminLead): PublicLead => ({
 // ---------- Публичные функции ----------
 export async function createLead(lead: NewLead): Promise<{ id: string; token: string; createdAt: string }> {
   let result: { id: string; token: string; createdAt: string };
+  if (!lead.consent) throw new ApiError(422, 'validation');
   if (DEMO) {
     const now = new Date().toISOString();
     const rec = {
