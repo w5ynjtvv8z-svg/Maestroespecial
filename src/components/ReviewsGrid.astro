@@ -1,0 +1,21 @@
+---
+import ReviewCard from './ReviewCard.astro';
+import type { Lang } from '../lib/i18n';
+import type { Review } from '../lib/data';
+interface Props { reviews: Review[]; lang: Lang; showService?: boolean }
+const { reviews, lang, showService = true } = Astro.props;
+---
+<div class="reviews-grid">
+  {reviews.map((r) => <ReviewCard review={r} lang={lang} showService={showService} />)}
+</div>
+
+<script>
+  // «Читать полностью» для длинных отзывов
+  document.querySelectorAll<HTMLButtonElement>('.review-more').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const text = btn.previousElementSibling as HTMLElement;
+      const open = text.classList.toggle('clamp') === false;
+      btn.textContent = open ? btn.dataset.less! : btn.dataset.more!;
+    }),
+  );
+</script>

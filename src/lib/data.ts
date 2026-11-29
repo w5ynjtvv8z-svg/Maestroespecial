@@ -21,12 +21,21 @@ export interface Service {
 }
 
 export interface Review {
+  id: string;
+  order: number;
   name: string;
   text: string;
   rating: number;
   city?: string;
-  date?: string;
   lang?: string;
+  /** id услуги (plumbing, heating, pools, water) — отзыв покажется и на странице услуги */
+  service?: string;
+  photo?: string;
+  /** ответ мастера */
+  reply?: string;
+  /** translated_en — текст переведён Google с английского */
+  note?: string;
+  source?: string;
 }
 
 type Localised<T> = Record<Lang, T>;
@@ -35,7 +44,7 @@ const serviceFiles = import.meta.glob<Localised<Omit<Service, 'id'>>>('../data/s
   eager: true,
   import: 'default',
 });
-const reviewFiles = import.meta.glob<Review>('../data/reviews/*.json', { eager: true, import: 'default' });
+const reviewFiles = import.meta.glob<Omit<Review, 'id'>>('../data/reviews/*.json', { eager: true, import: 'default' });
 
 const fileId = (path: string) => path.split('/').pop()!.replace(/\.json$/, '');
 
@@ -51,8 +60,12 @@ export function getServiceById(lang: Lang, id: string): Service | undefined {
 }
 
 export function getReviews(): Review[] {
-  return Object.values(reviewFiles).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+  return Object.entries(reviewFiles)
+    .map(([path, r]) => ({ ...r, id: fileId(path) }))
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 }
+
+export const getReviewsForService = (serviceId: string) => getReviews().filter((r) => r.service === serviceId);
 
 export const getHome = (lang: Lang) => (homeJson as Localised<any>)[lang];
 export const getPrivacy = (lang: Lang) => (privacyJson as Localised<{ title: string; body: string }>)[lang];

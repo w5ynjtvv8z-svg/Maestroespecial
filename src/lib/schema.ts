@@ -1,13 +1,12 @@
 // Структурированные данные Schema.org (JSON-LD) — помогают Google показать
 // в выдаче телефон, район работы, услуги, вопросы-ответы и «хлебные крошки».
-import { settings, getReviews, type Service } from './data';
+import { settings, type Service } from './data';
 import { homePath, type Lang } from './i18n';
 
 const abs = (path: string) => new URL(path, settings.siteUrl).href;
 export const BUSINESS_ID = () => abs('/#business');
 
 export function businessSchema(lang: Lang, services: Service[]) {
-  const reviews = getReviews();
   const sameAs = [settings.instagram, settings.youtube, settings.tiktok, settings.googleMapsUrl].filter(Boolean);
   const data: Record<string, any> = {
     '@context': 'https://schema.org',
@@ -46,17 +45,6 @@ export function businessSchema(lang: Lang, services: Service[]) {
   if (settings.email) data.email = settings.email;
   if (settings.nif) data.taxID = settings.nif;
   if (settings.openingHours) data.openingHours = settings.openingHours;
-  if (reviews.length) {
-    const avg = reviews.reduce((sum, r) => sum + (r.rating || 5), 0) / reviews.length;
-    data.aggregateRating = { '@type': 'AggregateRating', ratingValue: avg.toFixed(1), reviewCount: reviews.length };
-    data.review = reviews.slice(0, 10).map((r) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: r.name },
-      reviewRating: { '@type': 'Rating', ratingValue: r.rating || 5 },
-      reviewBody: r.text,
-      ...(r.date ? { datePublished: r.date } : {}),
-    }));
-  }
   return data;
 }
 

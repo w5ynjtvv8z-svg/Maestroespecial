@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { ui, servicePath, type Lang } from '../lib/i18n';
+import { getServiceById, type Review } from '../lib/data';
+interface Props { review: Review; lang: Lang; showService?: boolean }
+const { review: r, lang, showService = true } = Astro.props;
+const t = ui[lang];
+const service = showService && r.service ? getServiceById(lang, r.service) : undefined;
+const long = r.text.length > 280;
+// Цвет кружка с инициалом — от имени, чтобы у каждого клиента был свой
+const palette = ['#e3121b', '#d97706', '#178a45', '#2563eb', '#7c3aed', '#0e7490', '#be185d'];
+const hash = [...r.name].reduce((h, c) => h + c.charCodeAt(0), 0);
+const color = palette[hash % palette.length];
+---
+<figure class="review card">
+  {r.photo && (
+    <a href={r.photo} class="review-photo" target="_blank" rel="noopener" aria-label={t.reviewsPhoto}>
+      <img src={r.photo} alt={t.reviewsPhoto} loading="lazy" />
+    </a>
+  )}
+  <div class="review-body">
+    <div class="review-head">
+      <span class="review-avatar" style={`background:${color}`} aria-hidden="true">{r.name.charAt(0).toUpperCase()}</span>
+      <div>
+        <strong class="review-name">{r.name}</strong>
+        {r.city && <span class="review-city"> · {r.city}</span>}
+        <div class="stars" aria-label={`${r.rating}/5`}>
+          {Array.from({ length: r.rating || 5 }).map(() => <Icon name="star" size={16} />)}
+        </div>
+      </div>
+      {r.source === 'google' && <span class="review-g" title={t.reviewsGoogle}>G</span>}
+    </div>
+    <blockquote class:list={['review-text', { clamp: long }]} lang={r.lang}>{r.text}</blockquote>
+    {long && <button type="button" class="link-btn review-more" data-more={t.reviewsMore} data-less={t.reviewsLess}>{t.reviewsMore}</button>}
+    {r.note === 'translated_en' && <p class="review-note">{t.reviewsTranslated}</p>}
+    {service && <a class="review-service" href={servicePath(lang, service.slug)}>{service.title}</a>}
+    {r.reply && (
+      <div class="review-reply">
+        <span class="review-reply-label">{t.reviewsReply}</span>
+        <p>{r.reply}</p>
+      </div>
+    )}
+  </div>
+</figure>

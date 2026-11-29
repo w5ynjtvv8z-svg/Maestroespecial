@@ -7,7 +7,8 @@ import HomePage from '../components/HomePage.astro';
 import ServicePage from '../components/ServicePage.astro';
 import PrivacyPage from '../components/PrivacyPage.astro';
 import MyLeadsPage from '../components/MyLeadsPage.astro';
-import { LANGS, homePath, servicePath, privacyPath, myLeadsPath, type Lang } from '../lib/i18n';
+import ReviewsPage from '../components/ReviewsPage.astro';
+import { LANGS, homePath, servicePath, privacyPath, myLeadsPath, reviewsPath, type Lang } from '../lib/i18n';
 import { getServices } from '../lib/data';
 
 export function getStaticPaths() {
@@ -17,6 +18,7 @@ export function getStaticPaths() {
     { params: { path: toParam(homePath(lang)) }, props: { kind: 'home', lang } },
     { params: { path: toParam(privacyPath(lang)) }, props: { kind: 'privacy', lang } },
     { params: { path: toParam(myLeadsPath(lang)) }, props: { kind: 'my-leads', lang } },
+    { params: { path: toParam(reviewsPath(lang)) }, props: { kind: 'reviews', lang } },
     ...getServices(lang).map((s) => ({
       params: { path: toParam(servicePath(lang, s.slug)) },
       props: { kind: 'service', lang, id: s.id },
@@ -30,3 +32,4 @@ const { kind, lang, id } = Astro.props as { kind: string; lang: Lang; id?: strin
 {kind === 'service' && <ServicePage lang={lang} id={id!} />}
 {kind === 'privacy' && <PrivacyPage lang={lang} />}
 {kind === 'my-leads' && <MyLeadsPage lang={lang} />}
+{kind === 'reviews' && <ReviewsPage lang={lang} />}

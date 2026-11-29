@@ -158,12 +158,39 @@ collections:
     extension: json
     format: json
     create: true
-    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    slug: '{{order}}-{{slug}}'
     identifier_field: name
-    summary: '{{name}} — {{rating}}★'
+    summary: '{{order}}. {{name}} — {{rating}}★'
+    sortable_fields: [order, name]
     fields:
-      - { name: name, label: 'Имя клиента', widget: string }
+      - { name: order, label: 'Порядок (1 — первым)', widget: number, value_type: int, default: 99, hint: 'Первые 6 отзывов показываются на главной странице' }
+      - { name: name, label: 'Имя клиента', widget: string, hint: 'Лучше имя и первая буква фамилии: «Ольга С.»' }
       - { name: city, label: 'Город', widget: string, required: false }
       - { name: rating, label: 'Оценка (1–5)', widget: number, value_type: int, min: 1, max: 5, default: 5 }
       - { name: text, label: 'Текст отзыва', widget: text, hint: 'Публикуйте только настоящие отзывы клиентов' }
-      - { name: date, label: 'Дата', widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false }
+      - name: lang
+        label: 'Язык отзыва'
+        widget: select
+        default: ru
+        options: [{ label: 'Русский', value: ru }, { label: 'Испанский', value: es }, { label: 'Английский', value: en }]
+      - name: service
+        label: 'Услуга (отзыв покажется и на странице услуги)'
+        widget: select
+        required: false
+        options:
+          - { label: 'Сантехника', value: plumbing }
+          - { label: 'Отопление и аэротермия', value: heating }
+          - { label: 'Бассейны', value: pools }
+          - { label: 'Очистка воды', value: water }
+      - { name: photo, label: 'Фото работы', widget: image, required: false }
+      - { name: reply, label: 'Ответ мастера', widget: text, required: false }
+      - name: note
+        label: 'Пометка'
+        widget: select
+        required: false
+        options: [{ label: 'Перевод Google с английского', value: translated_en }]
+      - name: source
+        label: 'Откуда отзыв'
+        widget: select
+        default: google
+        options: [{ label: 'Google', value: google }, { label: 'Сайт / другое', value: site }]

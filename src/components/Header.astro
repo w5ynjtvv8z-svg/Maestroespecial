@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { LANGS, LANG_META, ui, homePath, myLeadsPath, type Lang } from '../lib/i18n';
+import { LANGS, LANG_META, ui, homePath, myLeadsPath, reviewsPath, type Lang } from '../lib/i18n';
 import { settings, telHref } from '../lib/data';
 interface Props { lang: Lang; alternates: Record<Lang, string> }
 const { lang, alternates } = Astro.props;
@@ -9,6 +9,7 @@ const home = homePath(lang);
 const nav = [
   { href: `${home}#servicios`, label: t.navServices },
   { href: `${home}#why`, label: t.navWhy },
+  { href: reviewsPath(lang), label: t.navReviews },
   { href: `${home}#zona`, label: t.navArea },
   { href: `${home}#faq`, label: t.navFaq },
   { href: `${home}#contacto`, label: t.navContact },

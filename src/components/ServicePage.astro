@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import ContactSection from './ContactSection.astro';
-import { LANGS, ui, homePath, servicePath, type Lang } from '../lib/i18n';
-import { settings, getServices, getServiceById, getHome, md, telHref, waHref } from '../lib/data';
+import ReviewsGrid from './ReviewsGrid.astro';
+import { LANGS, ui, homePath, servicePath, reviewsPath, type Lang } from '../lib/i18n';
+import { settings, getServices, getServiceById, getHome, getReviewsForService, md, telHref, waHref } from '../lib/data';
 import { serviceSchema, breadcrumbSchema } from '../lib/schema';
 
 interface Props { lang: Lang; id: string }
@@ -13,6 +14,7 @@ const h = getHome(lang);
 const s = getServiceById(lang, id)!;
 const others = getServices(lang).filter((o) => o.id !== id);
 const url = servicePath(lang, s.slug);
+const reviews = getReviewsForService(id);
 
 // Адрес этой услуги на других языках (у каждого языка свой slug)
 const alternates = Object.fromEntries(
@@ -73,7 +75,17 @@ const crumbs = [
     </div>
   </section>
 
-  <section class="section section-soft" data-section="other_services">
+  {reviews.length > 0 && (
+    <section class="section section-soft" data-section="service_reviews">
+      <div class="container">
+        <h2 class="section-title">{t.reviewsOnService}</h2>
+        <ReviewsGrid reviews={reviews.slice(0, 3)} lang={lang} showService={false} />
+        <p class="center-cta"><a href={reviewsPath(lang)} class="btn btn-outline">{t.reviewsAll}</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section" data-section="other_services">
     <div class="container">
       <h2 class="section-title">{t.otherServices}</h2>
       <div class="services-grid small">

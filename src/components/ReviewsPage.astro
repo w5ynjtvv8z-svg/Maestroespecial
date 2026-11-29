@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import ReviewsGrid from './ReviewsGrid.astro';
+import ContactSection from './ContactSection.astro';
+import { LANGS, ui, homePath, reviewsPath, reviewsCountText, type Lang } from '../lib/i18n';
+import { settings, getReviews, getHome } from '../lib/data';
+import { breadcrumbSchema } from '../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const h = getHome(lang);
+const reviews = getReviews();
+const avg = reviews.length ? reviews.reduce((s, r) => s + (r.rating || 5), 0) / reviews.length : 5;
+const avgText = avg.toFixed(1).replace('.', lang === 'en' ? '.' : ',');
+const alternates = Object.fromEntries(LANGS.map((l) => [l, reviewsPath(l)])) as Record<Lang, string>;
+const url = reviewsPath(lang);
+---
+<Base
+  lang={lang}
+  title={t.reviewsSeoTitle}
+  description={`${t.reviewsIntro} ${reviewsCountText(lang, reviews.length, avgText)}.`}
+  alternates={alternates}
+  jsonLd={[breadcrumbSchema([{ name: t.home, url: homePath(lang) }, { name: t.reviewsTitle, url }])]}
+>
+  <section class="hero hero-small" data-section="hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={homePath(lang)}>{t.home}</a> <span>/</span> <span>{t.reviewsTitle}</span>
+      </nav>
+      <h1>{t.reviewsTitle}</h1>
+      <p class="lead">{t.reviewsIntro}</p>
+      <div class="rating-badge">
+        <span class="rating-num">{avgText}</span>
+        <span class="stars">{Array.from({ length: 5 }).map(() => <Icon name="star" size={20} />)}</span>
+        <span class="rating-count">{reviewsCountText(lang, reviews.length, avgText).split(' · ')[0]} · Google</span>
+      </div>
+      {settings.googleMapsUrl && (
+        <p><a class="btn btn-outline" href={settings.googleMapsUrl} target="_blank" rel="noopener">{t.reviewsLeave}</a></p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section-soft" data-section="reviews">
+    <div class="container">
+      <ReviewsGrid reviews={reviews} lang={lang} />
+    </div>
+  </section>
+
+  <ContactSection lang={lang} title={h.contactTitle} text={h.contactText} />
+</Base>

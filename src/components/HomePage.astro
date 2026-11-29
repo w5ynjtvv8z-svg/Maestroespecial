@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import ContactSection from './ContactSection.astro';
-import { LANGS, ui, homePath, servicePath, type Lang } from '../lib/i18n';
+import ReviewsGrid from './ReviewsGrid.astro';
+import { LANGS, ui, homePath, servicePath, reviewsPath, reviewsCountText, type Lang } from '../lib/i18n';
 import { settings, getServices, getHome, getReviews, md, telHref, waHref } from '../lib/data';
 import { businessSchema, faqSchema } from '../lib/schema';
 
@@ -12,6 +13,8 @@ const t = ui[lang];
 const h = getHome(lang);
 const services = getServices(lang);
 const reviews = getReviews();
+const avg = reviews.length ? reviews.reduce((sum, r) => sum + (r.rating || 5), 0) / reviews.length : 5;
+const avgText = avg.toFixed(1).replace('.', lang === 'en' ? '.' : ',');
 const alternates = Object.fromEntries(LANGS.map((l) => [l, homePath(l)])) as Record<Lang, string>;
 const whyIcons = ['clock', 'search', 'users', 'invoice', 'euro', 'shield'];
 ---
@@ -92,6 +95,23 @@ const whyIcons = ['clock', 'search', 'users', 'invoice', 'euro', 'shield'];
     </div>
   </section>
 
+  {reviews.length > 0 && (
+    <section id="otzyvy" class="section section-soft" data-section="reviews">
+      <div class="container">
+        <h2 class="section-title">{h.reviewsTitle}</h2>
+        <div class="rating-badge center">
+          <span class="rating-num">{avgText}</span>
+          <span class="stars">{Array.from({ length: 5 }).map(() => <Icon name="star" size={20} />)}</span>
+          <span class="rating-count">{reviewsCountText(lang, reviews.length, avgText).split(' · ')[0]} · Google</span>
+        </div>
+        <ReviewsGrid reviews={reviews.slice(0, 6)} lang={lang} />
+        <p class="center-cta">
+          <a href={reviewsPath(lang)} class="btn btn-dark btn-lg" data-track="click_cta" data-track-label="all_reviews">{t.reviewsAll} ({reviews.length}) <Icon name="arrow" size={18} /></a>
+        </p>
+      </div>
+    </section>
+  )}
+
   <section id="zona" class="section" data-section="about">
     <div class="container about-grid">
       <div>
@@ -108,25 +128,6 @@ const whyIcons = ['clock', 'search', 'users', 'invoice', 'euro', 'shield'];
       </div>
     </div>
   </section>
-
-  {reviews.length > 0 && (
-    <section class="section section-soft" data-section="reviews">
-      <div class="container">
-        <h2 class="section-title">{h.reviewsTitle}</h2>
-        <div class="reviews-grid">
-          {reviews.map((r) => (
-            <figure class="review card">
-              <div class="stars" aria-label={`${r.rating}/5`}>
-                {Array.from({ length: r.rating || 5 }).map(() => <Icon name="star" size={18} />)}
-              </div>
-              <blockquote>{r.text}</blockquote>
-              <figcaption><strong>{r.name}</strong>{r.city && <span> · {r.city}</span>}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   <section id="faq" class="section" data-section="faq">
     <div class="container narrow">

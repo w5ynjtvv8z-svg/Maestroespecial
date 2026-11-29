@@ -1,6 +1,6 @@
 // Карта сайта для Google с hreflang-связками между языковыми версиями.
 import type { APIRoute } from 'astro';
-import { LANGS, DEFAULT_LANG, homePath, servicePath, type Lang } from '../lib/i18n';
+import { LANGS, DEFAULT_LANG, homePath, servicePath, reviewsPath, type Lang } from '../lib/i18n';
 import { getServices, getServiceById } from '../lib/data';
 
 export const GET: APIRoute = ({ site }) => {
@@ -8,6 +8,7 @@ export const GET: APIRoute = ({ site }) => {
   const groups: Record<Lang, string>[] = [];
 
   groups.push(Object.fromEntries(LANGS.map((l) => [l, homePath(l)])) as Record<Lang, string>);
+  groups.push(Object.fromEntries(LANGS.map((l) => [l, reviewsPath(l)])) as Record<Lang, string>);
   for (const s of getServices(DEFAULT_LANG)) {
     groups.push(
       Object.fromEntries(

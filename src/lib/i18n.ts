@@ -13,11 +13,13 @@ export const langPrefix = (lang: Lang) => (lang === DEFAULT_LANG ? '' : `/${lang
 
 /** Сегмент адреса для страниц услуг. */
 export const SERVICES_SEGMENT: Record<Lang, string> = { es: 'servicios', ru: 'uslugi', en: 'services' };
+export const REVIEWS_SEGMENT: Record<Lang, string> = { ru: 'otzyvy', es: 'opiniones', en: 'reviews' };
 export const MY_LEADS_SEGMENT: Record<Lang, string> = { es: 'mis-solicitudes', ru: 'moi-zayavki', en: 'my-requests' };
 export const PRIVACY_SEGMENT: Record<Lang, string> = { es: 'privacidad', ru: 'konfidencialnost', en: 'privacy' };
 
 export const homePath = (lang: Lang) => `${langPrefix(lang)}/`;
 export const servicePath = (lang: Lang, slug: string) => `${langPrefix(lang)}/${SERVICES_SEGMENT[lang]}/${slug}/`;
+export const reviewsPath = (lang: Lang) => `${langPrefix(lang)}/${REVIEWS_SEGMENT[lang]}/`;
 export const myLeadsPath = (lang: Lang) => `${langPrefix(lang)}/${MY_LEADS_SEGMENT[lang]}/`;
 export const privacyPath = (lang: Lang) => `${langPrefix(lang)}/${PRIVACY_SEGMENT[lang]}/`;
 
@@ -53,6 +55,20 @@ export const ui = {
     leadOkWa: 'Enviar fotos por WhatsApp',
     leadErrorWa: 'Enviar la solicitud por WhatsApp',
     navMyLeads: 'Mis solicitudes',
+    navReviews: 'Opiniones',
+    reviewsTitle: 'Opiniones de clientes',
+    reviewsIntro: 'Opiniones reales de nuestros clientes en Google. Gracias a todos por su confianza.',
+    reviewsSeoTitle: 'Opiniones de clientes — fontanero en Valencia',
+    reviewsAll: 'Ver todas las opiniones',
+    reviewsReply: 'Respuesta del técnico',
+    reviewsGoogle: 'Opinión en Google',
+    reviewsTranslated: 'Traducción de Google del inglés',
+    reviewsLeave: 'Dejar una opinión en Google',
+    reviewsOnService: 'Opiniones sobre este servicio',
+    reviewsCount: '{n} opiniones · valoración media {r}',
+    reviewsPhoto: 'Foto del cliente',
+    reviewsMore: 'Leer más',
+    reviewsLess: 'Ocultar',
     myLeadsTitle: 'Mis solicitudes',
     myLeadsIntro: 'Aquí puede ver el estado de las solicitudes enviadas desde este dispositivo.',
     myLeadsEmpty: 'Todavía no ha enviado ninguna solicitud desde este dispositivo.',
@@ -121,6 +137,20 @@ export const ui = {
     leadOkWa: 'Отправить фото в WhatsApp',
     leadErrorWa: 'Отправить заявку через WhatsApp',
     navMyLeads: 'Мои заявки',
+    navReviews: 'Отзывы',
+    reviewsTitle: 'Отзывы клиентов',
+    reviewsIntro: 'Настоящие отзывы наших клиентов в Google. Спасибо всем за доверие!',
+    reviewsSeoTitle: 'Отзывы клиентов — сантехник в Валенсии',
+    reviewsAll: 'Все отзывы',
+    reviewsReply: 'Ответ мастера',
+    reviewsGoogle: 'Отзыв в Google',
+    reviewsTranslated: 'Перевод Google с английского',
+    reviewsLeave: 'Оставить отзыв в Google',
+    reviewsOnService: 'Отзывы об этой услуге',
+    reviewsCount: '{n} · средняя оценка {r}',
+    reviewsPhoto: 'Фото клиента',
+    reviewsMore: 'Читать полностью',
+    reviewsLess: 'Свернуть',
     myLeadsTitle: 'Мои заявки',
     myLeadsIntro: 'Здесь виден статус заявок, отправленных с этого устройства.',
     myLeadsEmpty: 'Вы ещё не отправляли заявок с этого устройства.',
@@ -189,6 +219,20 @@ export const ui = {
     leadOkWa: 'Send photos via WhatsApp',
     leadErrorWa: 'Send the request via WhatsApp',
     navMyLeads: 'My requests',
+    navReviews: 'Reviews',
+    reviewsTitle: 'Customer reviews',
+    reviewsIntro: 'Real reviews from our customers on Google. Thank you all for your trust!',
+    reviewsSeoTitle: 'Customer reviews — plumber in Valencia',
+    reviewsAll: 'All reviews',
+    reviewsReply: 'Reply from the technician',
+    reviewsGoogle: 'Google review',
+    reviewsTranslated: 'Translated by Google from English',
+    reviewsLeave: 'Leave a review on Google',
+    reviewsOnService: 'Reviews of this service',
+    reviewsCount: '{n} reviews · average rating {r}',
+    reviewsPhoto: 'Customer photo',
+    reviewsMore: 'Read more',
+    reviewsLess: 'Show less',
     myLeadsTitle: 'My requests',
     myLeadsIntro: 'Here you can see the status of requests sent from this device.',
     myLeadsEmpty: 'You have not sent any requests from this device yet.',
@@ -229,3 +273,14 @@ export const ui = {
 } satisfies Record<Lang, Record<string, string>>;
 
 export type UI = (typeof ui)['es'];
+
+/** «14 отзывов» / «14 opiniones» / «14 reviews» */
+export function reviewsCountText(lang: Lang, n: number, rating: string) {
+  let count = String(n);
+  if (lang === 'ru') {
+    const m10 = n % 10, m100 = n % 100;
+    const word = m10 === 1 && m100 !== 11 ? 'отзыв' : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? 'отзыва' : 'отзывов';
+    count = `${n} ${word}`;
+  }
+  return ui[lang].reviewsCount.replace('{n}', count).replace('{r}', rating);
+}
