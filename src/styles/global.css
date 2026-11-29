@@ -339,7 +339,6 @@ p { margin: 0 0 1em; }
 .steps li.on { border-color: var(--wa); color: var(--text); font-weight: 600; }
 .empty { text-align: center; color: var(--muted); }
 .empty .icon { margin: 0 auto 8px; color: var(--gold); }
-.demo-panel-link { color: var(--gold) !important; font-weight: 700; }
 .my-lead-msg { color: var(--muted); }
 .my-lead-hint { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--bg-soft); font-size: .95rem; }
 .my-lead-hint.hint-done { background: #e7f6ec; color: var(--wa-dark); font-weight: 600; }
