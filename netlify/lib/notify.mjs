@@ -1,4 +1,4 @@
-// Уведомление сантехнику о новой заявке.
+// Уведомление сантехнику о новой заявке (основной канал — Telegram).
 //
 // WhatsApp — через бесплатный сервис CallMeBot (сообщения самому себе):
 //   NOTIFY_WHATSAPP_PHONE = 34652920274   (номер, куда присылать, только цифры)
@@ -44,12 +44,20 @@ export async function notifyNewLead(lead) {
   }
 
   if (env('TELEGRAM_BOT_TOKEN') && env('TELEGRAM_CHAT_ID')) {
+    const site = (env('URL') || env('SITE_URL')).replace(/\/$/, '');
+    const body = { chat_id: env('TELEGRAM_CHAT_ID').trim(), text, disable_web_page_preview: true };
+    // Кнопка под сообщением — сразу открыть панель заявок
+    if (site.startsWith('https://')) {
+      body.reply_markup = { inline_keyboard: [[{ text: '📋 Открыть заявки', url: `${site}/panel/` }]] };
+    }
     tasks.push(
       withTimeout(
-        fetch(`https://api.telegram.org/bot${env('TELEGRAM_BOT_TOKEN')}/sendMessage`, {
+        fetch(`https://api.telegram.org/bot${env('TELEGRAM_BOT_TOKEN').trim()}/sendMessage`, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ chat_id: env('TELEGRAM_CHAT_ID'), text, disable_web_page_preview: true }),
+          body: JSON.stringify(body),
+        }).then(async (r) => {
+          if (!r.ok) throw new Error(`telegram ${r.status}: ${(await r.text()).slice(0, 200)}`);
         }),
       ),
     );

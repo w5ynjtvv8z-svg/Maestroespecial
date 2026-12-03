@@ -4,11 +4,12 @@ import { json, readJson, checkPassword, createSession, env } from '../lib/common
 export default async (req) => {
   // GET — диагностика: только заданы ли переменные и их точные названия (значения НЕ показываются)
   if (req.method === 'GET') {
-    const names = Object.keys(process.env).filter((k) => /admin|session|password|callmebot|notify/i.test(k));
+    const names = Object.keys(process.env).filter((k) => /admin|session|password|callmebot|notify|telegram/i.test(k));
     return json({
       adminPasswordConfigured: !!env('ADMIN_PASSWORD'),
       sessionSecretConfigured: !!env('SESSION_SECRET'),
       whatsappConfigured: !!(env('NOTIFY_WHATSAPP_PHONE') && env('CALLMEBOT_APIKEY')),
+      telegramConfigured: !!(env('TELEGRAM_BOT_TOKEN') && env('TELEGRAM_CHAT_ID')),
       similarVariableNames: names.map((n) => JSON.stringify(n)),
     });
   }
