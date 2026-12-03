@@ -52,7 +52,14 @@ collections:
           - { name: city, label: 'Город', widget: string }
           - { name: region, label: 'Регион', widget: string }
           - { name: yearsExperience, label: 'Лет опыта', widget: number, value_type: int }
-          - { name: openingHours, label: 'Часы работы (для Google)', widget: string, required: false, hint: 'Формат: Mo-Sa 08:00-20:00' }
+          - { name: openingHours, label: 'Часы работы (для Google)', widget: string, required: false, hint: 'Для Google, формат: Mo-Fr 08:00-17:00' }
+          - name: hoursText
+            label: 'Часы работы (как показывать на сайте)'
+            widget: object
+            fields:
+              - { name: ru, label: 'Русский', widget: string }
+              - { name: es, label: 'Испанский', widget: string }
+              - { name: en, label: 'Английский', widget: string }
           - { name: areas, label: 'Города / районы работы', widget: list, hint: 'Через запятую' }
           - { name: instagram, label: 'Instagram', widget: string, required: false }
           - { name: youtube, label: 'YouTube', widget: string, required: false }

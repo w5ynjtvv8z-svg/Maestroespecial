@@ -12,7 +12,12 @@
   "region": "Valencia",
   "postalCode": "46520",
   "yearsExperience": 26,
-  "openingHours": "Mo-Sa 08:00-20:00",
+  "openingHours": "Mo-Fr 08:00-17:00",
+  "hoursText": {
+    "ru": "Пн–Пт: 8:00–17:00",
+    "es": "Lun–Vie: 8:00–17:00",
+    "en": "Mon–Fri: 8:00–17:00"
+  },
   "areas": [
     "Valencia",
     "Sagunto",

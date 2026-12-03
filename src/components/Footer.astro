@@ -29,6 +29,7 @@ const year = new Date().getFullYear();
       <h3>{t.navContact}</h3>
       <ul class="footer-links">
         <li><a href={telHref()}><Icon name="phone" size={16} /> {settings.phone}</a></li>
+        {settings.hoursText?.[lang] && <li class="footer-hours"><Icon name="clock" size={16} /> {settings.hoursText[lang]}</li>}
         <li><a href={waHref(t.waMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> WhatsApp</a></li>
         {settings.email && <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>}
         <li><a href={myLeadsPath(lang)}>{t.navMyLeads}</a></li>

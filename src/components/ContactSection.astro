@@ -20,6 +20,7 @@ const t = ui[lang];
           <Icon name="whatsapp" /> {t.writeWhatsapp}
         </a>
       </div>
+      {settings.hoursText?.[lang] && <p class="contact-note contact-hours"><Icon name="clock" size={20} /> {settings.hoursText[lang]}</p>}
       <p class="contact-note"><Icon name="camera" size={20} /> {t.sendPhotos}</p>
     </div>
     <ContactForm lang={lang} preselect={preselect} />
