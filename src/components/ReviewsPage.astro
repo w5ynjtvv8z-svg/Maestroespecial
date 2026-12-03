@@ -37,7 +37,7 @@ const url = reviewsPath(lang);
         <span class="rating-count">{reviewsCountText(lang, reviews.length, avgText).split(' · ')[0]} · Google</span>
       </div>
       {settings.googleMapsUrl && (
-        <p><a class="btn btn-outline" href={settings.googleMapsUrl} target="_blank" rel="noopener">{t.reviewsLeave}</a></p>
+        <p><a class="btn btn-red" href={settings.googleMapsUrl} target="_blank" rel="noopener" data-track="click_cta" data-track-label="leave_review"><Icon name="star" size={18} /> {t.reviewsLeave}</a></p>
       )}
     </div>
   </section>

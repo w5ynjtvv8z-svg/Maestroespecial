@@ -110,6 +110,7 @@ const whyIcons = ['clock', 'search', 'users', 'invoice', 'euro', 'shield'];
         <ReviewsGrid reviews={reviews.slice(0, 6)} lang={lang} reveal />
         <p class="center-cta">
           <a href={reviewsPath(lang)} class="btn btn-dark btn-lg" data-track="click_cta" data-track-label="all_reviews">{t.reviewsAll} ({reviews.length}) <Icon name="arrow" size={18} /></a>
+          {settings.googleMapsUrl && <a href={settings.googleMapsUrl} class="btn btn-outline btn-lg review-leave" target="_blank" rel="noopener" data-track="click_cta" data-track-label="leave_review"><Icon name="star" size={18} /> {t.reviewsLeave}</a>}
         </p>
       </div>
     </section>
