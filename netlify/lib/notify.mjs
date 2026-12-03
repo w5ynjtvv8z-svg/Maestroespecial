@@ -4,8 +4,9 @@
 //   NOTIFY_WHATSAPP_PHONE = 34652920274   (номер, куда присылать, только цифры)
 //   CALLMEBOT_APIKEY      = ключ, который CallMeBot присылает после активации
 //
-// Telegram (необязательно, как запасной канал):
-//   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+// Telegram (основной канал):
+//   TELEGRAM_BOT_TOKEN — токен бота от @BotFather
+//   TELEGRAM_CHAT_ID   — Id получателя от @userinfobot; несколько — через запятую: 111111,222222
 //
 // Переменные задаются в Netlify → Site configuration → Environment variables.
 
@@ -43,24 +44,28 @@ export async function notifyNewLead(lead) {
     tasks.push(withTimeout(fetch(url)));
   }
 
-  if (env('TELEGRAM_BOT_TOKEN') && env('TELEGRAM_CHAT_ID')) {
+  // TELEGRAM_CHAT_ID может содержать несколько получателей через запятую: «111,222»
+  const chatIds = env('TELEGRAM_CHAT_ID').split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean);
+  if (env('TELEGRAM_BOT_TOKEN') && chatIds.length) {
     const site = (env('URL') || env('SITE_URL')).replace(/\/$/, '');
-    const body = { chat_id: env('TELEGRAM_CHAT_ID').trim(), text, disable_web_page_preview: true };
-    // Кнопка под сообщением — сразу открыть панель заявок
-    if (site.startsWith('https://')) {
-      body.reply_markup = { inline_keyboard: [[{ text: '📋 Открыть заявки', url: `${site}/panel/` }]] };
+    for (const chatId of chatIds) {
+      const body = { chat_id: chatId, text, disable_web_page_preview: true };
+      // Кнопка под сообщением — сразу открыть панель заявок
+      if (site.startsWith('https://')) {
+        body.reply_markup = { inline_keyboard: [[{ text: '📋 Открыть заявки', url: `${site}/panel/` }]] };
+      }
+      tasks.push(
+        withTimeout(
+          fetch(`https://api.telegram.org/bot${env('TELEGRAM_BOT_TOKEN').trim()}/sendMessage`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(body),
+          }).then(async (r) => {
+            if (!r.ok) throw new Error(`telegram ${r.status}: ${(await r.text()).slice(0, 200)}`);
+          }),
+        ),
+      );
     }
-    tasks.push(
-      withTimeout(
-        fetch(`https://api.telegram.org/bot${env('TELEGRAM_BOT_TOKEN').trim()}/sendMessage`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(body),
-        }).then(async (r) => {
-          if (!r.ok) throw new Error(`telegram ${r.status}: ${(await r.text()).slice(0, 200)}`);
-        }),
-      ),
-    );
   }
 
   const results = await Promise.allSettled(tasks);

@@ -13,7 +13,7 @@ process.env.URL = 'https://example.test';
 const sent = [];
 const tg = [];
 process.env.TELEGRAM_BOT_TOKEN = '123:ABC';
-process.env.TELEGRAM_CHAT_ID = '555';
+process.env.TELEGRAM_CHAT_ID = '555, 777';
 const realFetch = globalThis.fetch;
 globalThis.fetch = (url, opts) => {
   if (String(url).includes('callmebot')) { sent.push(decodeURIComponent(String(url))); return Promise.resolve(new Response('ok')); }
@@ -42,7 +42,8 @@ r = await leads(req('POST', { name: 'Ana', phone: '+34 611 000 000', service: 'F
 const b = await r.json();
 assert.match(a.id, /^[A-Z0-9]{6}$/);
 assert.ok(sent[0].includes('Новая заявка №' + a.id) && sent[0].includes('Мутная вода') && sent[0].includes('https://example.test/panel/'));
-assert.equal(tg.length, 2); // две заявки — два уведомления
+assert.equal(tg.length, 4); // две заявки × два получателя
+assert.deepEqual(tg.map((m) => m.chat_id), ['555', '777', '555', '777']);
 assert.equal(tg[0].chat_id, '555');
 assert.ok(tg[0].text.includes('Мутная вода'));
 assert.equal(tg[0].reply_markup.inline_keyboard[0][0].url, 'https://example.test/panel/');

@@ -10,6 +10,7 @@ export default async (req) => {
       sessionSecretConfigured: !!env('SESSION_SECRET'),
       whatsappConfigured: !!(env('NOTIFY_WHATSAPP_PHONE') && env('CALLMEBOT_APIKEY')),
       telegramConfigured: !!(env('TELEGRAM_BOT_TOKEN') && env('TELEGRAM_CHAT_ID')),
+      telegramRecipients: env('TELEGRAM_CHAT_ID').split(/[,;\s]+/).filter(Boolean).length,
       similarVariableNames: names.map((n) => JSON.stringify(n)),
     });
   }
