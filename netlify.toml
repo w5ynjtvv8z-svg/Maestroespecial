@@ -15,9 +15,6 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    # ⚠️ ВРЕМЕННО, пока сайт дорабатывается: запрещаем показ в поиске Google.
-    # Перед запуском — удалить эту строку (и комментарий выше).
-    X-Robots-Tag = "noindex, nofollow"
 
 [functions]
   directory = "netlify/functions"
